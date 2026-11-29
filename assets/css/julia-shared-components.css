@@ -1033,3 +1033,82 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
   .jt-mobile-menu-layer,
   .jt-mobile-menu-panel { transition: none !important; }
 }
+
+
+/*
+ * Shared wide-screen polish (home + Phu Quoc) — applied after the old
+ * page-specific geometry to avoid duplicated per-page breakpoint fixes.
+ * Cards keep their measured widths; the 3-column gap alone grows.
+ */
+@media (min-width: 1920px) {
+  /* Section intros: clearer hierarchy from stroke to description to cards. */
+  body:is(.julia-home-page, .phu-quoc-page) :is(
+    .v5-section > .v5-wrap > header > p,
+    .lagoon-materials-intro > p,
+    .lagoon-blog-intro > p,
+    .lagoon-reviews-intro > p,
+    .lagoon-faq-intro > p,
+    .phu-section-intro > p
+  ) {
+    font-size: calc(var(--section-copy) + var(--jt-wide-desc-boost));
+    line-height: 1.52;
+    margin-block-start: var(--jt-wide-heading-copy-gap);
+  }
+  body.phu-quoc-page .phu-hero .phu-intro {
+    font-size: calc(var(--section-copy) + var(--jt-wide-desc-boost));
+  }
+  body.julia-home-page .lagoon-stage .lagoon-description {
+    font-size: clamp(26px, calc(26px + (100vw - 1920px) * .015625), 36px);
+  }
+
+  /* Add room below intros without changing section-to-section spacing. */
+  body.julia-home-page .v5-section > .v5-wrap > header {
+    margin-block-end: calc(var(--wide-intro-gap) + var(--jt-wide-intro-boost));
+  }
+  body:is(.julia-home-page, .phu-quoc-page) :is(.lagoon-materials-grid, .lagoon-blog-grid) {
+    margin-block-start: calc(57px + var(--jt-wide-intro-boost));
+  }
+  body.julia-home-page .lagoon-reviews-layout {
+    margin-block-start: calc(59px + var(--jt-wide-intro-boost));
+  }
+  body.phu-quoc-page .phu-section-intro {
+    margin-block-end: calc(68px + var(--jt-wide-intro-boost));
+  }
+
+  /* FAQ: a little more room inside each pill and between questions. */
+  body.julia-home-page .lagoon-faq-questions {
+    row-gap: var(--jt-faq-row-gap);
+  }
+  body.julia-home-page .lagoon-faq-questions summary {
+    padding-block: clamp(10px, calc(10px + (100vw - 1920px) * .009375), 16px);
+    padding-inline: clamp(19px, calc(19px + (100vw - 1920px) * .0140625), 28px);
+  }
+  body.julia-home-page .lagoon-faq-questions details p {
+    padding-inline: clamp(19px, calc(19px + (100vw - 1920px) * .0140625), 28px);
+    padding-block-end: clamp(18px, calc(18px + (100vw - 1920px) * .0140625), 27px);
+  }
+  body.julia-home-page .lagoon-faq-questions details[open] p {
+    padding-block-start: var(--jt-faq-answer-gap);
+  }
+
+  /* Reviews: widen the left photo by reassigning width from the review rail. */
+  body.julia-home-page .lagoon-reviews-layout {
+    grid-template-columns:
+      minmax(0, clamp(420px, calc(420px + (100vw - 1920px) * .18), 535px))
+      minmax(0, 1fr);
+  }
+
+  /* Footer description has some spare space before site navigation. */
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-brand p {
+    max-width: min(100%, calc(100% - clamp(16px, 1.25vw, 32px)));
+  }
+}
+/* Navigation is scaled toward the button text only on very wide screens. */
+@media (min-width: 2240px) {
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .site-nav {
+    gap: clamp(36px, calc(36px + (100vw - 2240px) * .059375), 55px);
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .site-nav :is(a, button) {
+    font-size: clamp(16px, calc(16px + (100vw - 2240px) * .028125), 25px);
+  }
+}
