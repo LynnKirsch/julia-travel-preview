@@ -701,3 +701,24 @@ body.julia-home-page .lagoon-stage .home-hero-poster.is-ready {
     font-size: calc(14.4px + 1.6 * var(--jt-desktop-step));
   }
 }
+
+/* Homepage introductions: clear separation after the About heading stroke.
+ * Mobile retains its existing rhythm and untouched photo geometry. */
+@media (min-width: 761px) {
+  body.julia-home-page #about-julia .about h2::after {
+    margin-block-end: clamp(28px, 2vw, 48px);
+  }
+}
+
+/* The free materials description is intentionally two balanced lines on
+ * 1920px+ displays, while smaller breakpoints retain natural wrapping. */
+@media (max-width: 1919px) {
+  body.julia-home-page #free-materials .jt-wide-materials-break {
+    display: none;
+  }
+}
+@media (min-width: 1920px) {
+  body.julia-home-page #free-materials .lagoon-materials-intro > p {
+    max-width: min(100%, 1200px);
+  }
+}
