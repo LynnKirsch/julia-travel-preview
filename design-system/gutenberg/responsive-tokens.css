@@ -41,12 +41,12 @@
 @media (max-width: 760px) {
   :where(.wp-site-blocks, .editor-styles-wrapper) {
     --jt-ds-section-title: clamp(34px, 6.8vw, 46px);
-    --jt-ds-mobile-inset: clamp(20px, 5.5vw, 26px);
-    --jt-ds-mobile-gap: clamp(18px, 4.8vw, 24px);
   }
 }
 @media (max-width: 639px) {
   :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-mobile-inset: clamp(20px, 5.5vw, 26px);
+    --jt-ds-mobile-gap: clamp(18px, 4.8vw, 24px);
     --jt-ds-mobile-action-gap: clamp(24px, 6.4vw, 32px);
   }
 }
