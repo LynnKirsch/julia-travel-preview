@@ -1,0 +1,125 @@
+/**
+ * Julia Travel / Gutenberg token bridge (preparation, NOT loaded by GitHub Pages).
+ *
+ * Load this file AFTER theme.json's generated global styles, on the site AND
+ * inside editor-styles-wrapper. This does not replace the actual HTML page CSS.
+ *
+ * Native Gutenberg states: mobile <=760px; tablet 761..1199px.
+ * Finer responsive decisions stay in reusable block CSS:
+ * <=479, 480..640, 641..760, 761..960, 961..1199,
+ * 1200..1439, 1440..1919, 1920..2559, >=2560; landscape.
+ *
+ * Never use var(--anything) in @media: CSS media conditions cannot resolve
+ * element custom properties. See docs/DESIGN_SYSTEM_GUTENBERG.md.
+ */
+:where(.wp-site-blocks, .editor-styles-wrapper) {
+  --jt-ds-color-page: var(--wp--preset--color--page-bg, #f5efdf);
+  --jt-ds-color-ink: var(--wp--preset--color--ink, #153b32);
+  --jt-ds-color-surface: var(--wp--preset--color--surface, #fff9ec);
+  --jt-ds-color-deep: var(--wp--preset--color--deep, #103f38);
+  --jt-ds-color-accent: var(--wp--preset--color--yellow, #f3d477);
+  --jt-ds-color-mint: var(--wp--preset--color--mint, #cee6c3);
+  --jt-ds-font-heading: var(--wp--preset--font-family--heading, "NT Somic", sans-serif);
+  --jt-ds-font-body: var(--wp--preset--font-family--body, "Libre Franklin Local", sans-serif);
+  --jt-ds-container-inset: clamp(12px, 1.55vw, 52px);
+  --jt-ds-container-width: calc(100% - 2 * var(--jt-ds-container-inset));
+  --jt-ds-section-space: clamp(110px, 9.2vw, 230px);
+  --jt-ds-grid-gap: clamp(18px, 1.67vw, 44px);
+  --jt-ds-three-grid-gap: var(--jt-ds-grid-gap);
+  --jt-ds-section-title: clamp(46px, 4.2vw, 58px);
+  --jt-ds-section-copy: clamp(16px, 1.38vw, 20px);
+  --jt-ds-card-title: clamp(19px, 1.74vw, 25px);
+  --jt-ds-card-copy: clamp(14px, 1.18vw, 17px);
+  --jt-ds-action-text: clamp(18px, 1.25vw, 23px);
+  --jt-ds-action-height: clamp(48px, 4.14vw, 60px);
+  --jt-ds-card-radius: clamp(16px, 1.65vw, 23px);
+  --jt-ds-card-shadow: 0 8px 22px #403b271c;
+  --jt-ds-hero-height: auto;
+  --jt-ds-phu-hero-height: auto;
+}
+
+@media (max-width: 760px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-section-title: clamp(34px, 6.8vw, 46px);
+    --jt-ds-mobile-inset: clamp(20px, 5.5vw, 26px);
+    --jt-ds-mobile-gap: clamp(18px, 4.8vw, 24px);
+  }
+}
+@media (max-width: 639px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-mobile-action-gap: clamp(24px, 6.4vw, 32px);
+  }
+}
+@media (min-width: 480px) and (max-width: 640px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-card-title: clamp(21px, 3.5vw, 23px);
+    --jt-ds-action-text: clamp(15px, 2.8vw, 18px);
+    --jt-ds-action-height: clamp(50px, 8.75vw, 56px);
+    --jt-ds-hero-height: 1040px;
+    --jt-ds-phu-hero-height: 880px;
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-section-title: clamp(39px, 5.2vw, 43px);
+  }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-container-inset: clamp(18.6px, calc(16.25vw - 176.4px), 57.6px);
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-section-title: clamp(43px, 3.35vw, 48px);
+  }
+}
+@media (min-width: 1440px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-container-inset: 4vw;
+  }
+}
+@media (min-width: 1440px) and (max-width: 1599px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-section-title: calc(48px + (100vw - 1440px) * .0625);
+  }
+}
+@media (min-width: 1440px) and (max-width: 1919px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-card-title: clamp(25px, calc(25px + (100vw - 1440px) * .00625), 28px);
+    --jt-ds-card-copy: clamp(16.992px, calc(16.992px + (100vw - 1440px) * .006266667), 20px);
+    --jt-ds-section-copy: clamp(19.872px, calc(19.872px + (100vw - 1440px) * .004433333), 22px);
+    --jt-ds-action-text: clamp(18px, calc(18px + (100vw - 1440px) * .002083333), 19px);
+  }
+}
+@media (min-width: 1920px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-container-inset: clamp(42.24px, calc(42.24px + (100vw - 1920px) * .169), 152px);
+    --jt-ds-section-title: calc(clamp(54px, calc(18px + 1.875vw), 68px) + 4px);
+    --jt-ds-section-copy: clamp(22px, calc(22px + (100vw - 1920px) * .009375), 28px);
+    --jt-ds-card-title: clamp(28px, calc(28px + (100vw - 1920px) * .0125), 36px);
+    --jt-ds-card-copy: clamp(20px, calc(20px + (100vw - 1920px) * .009375), 26px);
+    --jt-ds-action-text: clamp(19px, calc(19px + (100vw - 1920px) * .009375), 25px);
+    --jt-ds-action-height: clamp(64px, calc(64px + (100vw - 1920px) * .03125), 84px);
+    --jt-ds-three-grid-gap: clamp(38px, calc(38px + (100vw - 1920px) * .0375), 62px);
+  }
+}
+@media (min-width: 2560px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-card-title: clamp(36px, calc(20px + .625vw), 38px);
+    --jt-ds-card-copy: clamp(26px, calc(18px + .3125vw), 27px);
+    --jt-ds-action-text: clamp(25px, calc(17px + .3125vw), 26px);
+    --jt-ds-action-height: clamp(84px, calc(52px + 1.25vw), 88px);
+  }
+}
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 600px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-hero-height: 960px;
+    --jt-ds-phu-hero-height: 880px;
+  }
+}
+@media (orientation: landscape) and (max-width: 760px) and (max-height: 600px) {
+  :where(.wp-site-blocks, .editor-styles-wrapper) {
+    --jt-ds-hero-height: 1040px;
+  }
+}
