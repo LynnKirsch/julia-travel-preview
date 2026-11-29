@@ -177,22 +177,69 @@ body.phu-quoc-page .phu-mini {
   }
 }
 
-/* The two day plans share the same purchase and contents actions. */
-body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions {
+/* Day plans on both pages: square, edge-to-edge media and an aligned
+ * price-first action stack. The 44% media column matches a 25/11 card ratio,
+ * giving a true square at desktop widths without stretching the source photo. */
+body.julia-home-page #phu-quoc-guide .mini > .mini-card,
+body.phu-quoc-page #routes .phu-route {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 25 / 11;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+body.julia-home-page #phu-quoc-guide .mini-photo,
+body.phu-quoc-page #routes .phu-route .phu-product-media {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+body.julia-home-page #phu-quoc-guide .mini-photo > img,
+body.phu-quoc-page #routes .phu-route .phu-product-media > img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Price below the divider; Buy and the unframed Details action below it. */
+body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(12px, .9vw, 22px);
+}
+body:is(.julia-home-page, .phu-quoc-page) .jt-day-action-row {
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  column-gap: 16px;
-  row-gap: 16px;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: clamp(12px, 1.2vw, 26px);
 }
 body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions .v5-button {
-  justify-self: end;
+  flex: 0 0 auto;
   margin: 0;
+  white-space: nowrap;
   gap: clamp(8px, .75vw, 17px);
 }
-body:is(.julia-home-page, .phu-quoc-page) .jt-day-details {
-  grid-column: 1 / -1;
-  justify-self: start;
+body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions .jt-day-details {
+  flex: 0 1 auto;
+  margin: 0;
+  white-space: nowrap;
   cursor: default;
 }
 body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) :is(.jt-day-details, .guide-purchase .v5-button:not(.primary), .phu-guide .phu-text-action) {
@@ -218,21 +265,40 @@ body:is(.julia-home-page, .phu-quoc-page) .jt-day-details:focus-visible {
   outline: 3px solid var(--lagoon-deep);
   outline-offset: 4px;
 }
-
-/* Day-plan photos are framed inside the existing media box, so the card
- * keeps its outer size and the copy/price/actions stay in place. */
-body:is(.julia-home-page, .phu-quoc-page) #phu-quoc-guide .mini-photo,
-body:is(.julia-home-page, .phu-quoc-page) #routes .phu-route .phu-product-media {
-  padding: var(--jt-media-inset);
+/* Only the words underline; the chevron and text color stay unchanged. */
+body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .phu-guide .phu-text-action):is(:hover, :focus-visible) {
+  color: var(--fg);
+  background: transparent;
 }
-body:is(.julia-home-page, .phu-quoc-page) #phu-quoc-guide .mini-photo > img {
-  border-radius: var(--card-radius);
+body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .phu-guide .phu-text-action):is(:hover, :focus-visible) .jt-action-label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .2em;
 }
-body:is(.julia-home-page, .phu-quoc-page) #routes .phu-route .phu-product-media img {
-  inset: var(--jt-media-inset);
-  width: calc(100% - 2 * var(--jt-media-inset));
-  height: calc(100% - 2 * var(--jt-media-inset));
-  border-radius: var(--card-radius);
+@media (min-width: 761px) and (max-width: 1199px) {
+  /* A single wide card keeps the square photo and both actions legible. */
+  body.julia-home-page #phu-quoc-guide .mini > .mini-card,
+  body.phu-quoc-page #routes .phu-route { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  body.julia-home-page #phu-quoc-guide .mini > .mini-card,
+  body.phu-quoc-page #routes .phu-route {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+  }
+  body.julia-home-page #phu-quoc-guide .mini-photo,
+  body.phu-quoc-page #routes .phu-route .phu-product-media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  body.julia-home-page #phu-quoc-guide .mini-card > div:last-child {
+    grid-column: 1;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .jt-day-action-row {
+    flex-wrap: wrap;
+  }
 }
 
 @media (min-width: 1441px) {
@@ -488,13 +554,11 @@ body:is(.julia-home-page, .phu-quoc-page) #useful-articles .lagoon-article:focus
   body:is(.julia-home-page, .phu-quoc-page) :is(.lagoon-footer-form, .lagoon-faq-questions) {
     gap: var(--jt-mobile-gap);
   }
-  body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #routes) .jt-day-actions {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 18px;
+  body:is(.julia-home-page, .phu-quoc-page) .jt-day-action-row {
+    flex-wrap: wrap;
   }
   body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions .v5-button {
-    justify-self: stretch;
-    width: 100%;
+    width: auto;
   }
   :is(body.julia-home-page #phu-quoc-guide .product > div:last-child > p,
       body.phu-quoc-page .phu-guide-copy > p) {
