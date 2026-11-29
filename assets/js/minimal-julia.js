@@ -107,7 +107,7 @@ document.querySelector('.lagoon-footer-form')?.addEventListener('submit', event 
   const toggle = document.querySelector('.jt-mobile-menu-toggle');
   if (!menu || !toggle) return;
   const closeButton = menu.querySelector('.jt-mobile-menu-close');
-  const focusable = 'a[href], button:not([disabled])';
+  const focusable = 'a[href], button:not([disabled]):not([tabindex="-1"])';
   let isOpen = false;
   let lastFocused = null;
 
