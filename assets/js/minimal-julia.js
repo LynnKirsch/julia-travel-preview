@@ -99,3 +99,60 @@ document.querySelector('.lagoon-footer-form')?.addEventListener('submit', event 
   event.preventDefault();
   event.currentTarget.querySelector('[role="status"]').textContent = 'Отправка пока недоступна.';
 });
+
+
+// Shared accessible slide-down mobile navigation for both Julia Travel pages.
+(() => {
+  const menu = document.getElementById('jt-mobile-menu');
+  const toggle = document.querySelector('.jt-mobile-menu-toggle');
+  if (!menu || !toggle) return;
+  const closeButton = menu.querySelector('.jt-mobile-menu-close');
+  const focusable = 'a[href], button:not([disabled])';
+  let isOpen = false;
+  let lastFocused = null;
+
+  function setOpen(open, restoreFocus = true) {
+    if (isOpen === open) return;
+    isOpen = open;
+    if (open) lastFocused = document.activeElement;
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.inert = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    document.documentElement.classList.toggle('jt-mobile-menu-open', open);
+    if (open) closeButton?.focus();
+    else if (restoreFocus) {
+      (lastFocused?.isConnected ? lastFocused : toggle).focus({ preventScroll: true });
+    }
+  }
+  toggle.addEventListener('click', () => setOpen(!isOpen));
+  menu.querySelectorAll('[data-jt-menu-close]').forEach(button => {
+    button.addEventListener('click', () => setOpen(false));
+  });
+  menu.querySelectorAll('a[href]').forEach(link => {
+    link.addEventListener('click', () => setOpen(false, false));
+  });
+  document.addEventListener('keydown', event => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = [...menu.querySelectorAll(focusable)].filter(el => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
+    if (event.matches && isOpen) setOpen(false, false);
+  });
+})();
