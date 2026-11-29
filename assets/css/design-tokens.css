@@ -196,3 +196,30 @@ body:is(.julia-home-page, .phu-quoc-page) {
     --jt-faq-answer-gap: clamp(18px, calc(18px + (100vw - 1920px) * .0125), 26px);
   }
 }
+
+
+/* Julia Travel semantic API for future WordPress/Gutenberg blocks.
+ * All values reference the existing published tokens, including media
+ * overrides. Do not duplicate their numbers in component styles. */
+body:is(.julia-home-page, .phu-quoc-page) {
+  --jt-ds-color-page: var(--jt-page-bg);
+  --jt-ds-color-ink: var(--fg);
+  --jt-ds-color-surface: var(--lagoon-white);
+  --jt-ds-color-deep: var(--lagoon-deep);
+  --jt-ds-color-accent: var(--jt-yellow);
+  --jt-ds-color-mint: var(--jt-light-green);
+  --jt-ds-font-heading: var(--lagoon-heading-font);
+  --jt-ds-font-body: var(--lagoon-copy-font);
+  --jt-ds-container-inset: var(--section-gutter);
+  --jt-ds-container-width: var(--section-width);
+  --jt-ds-section-space: var(--jt-section-gap);
+  --jt-ds-grid-gap: var(--v5-gap);
+  --jt-ds-section-title: var(--section-title);
+  --jt-ds-section-copy: var(--section-copy);
+  --jt-ds-card-title: var(--card-title);
+  --jt-ds-card-copy: var(--card-copy);
+  --jt-ds-action-text: var(--grid-action-copy);
+  --jt-ds-action-height: var(--action-height);
+  --jt-ds-card-radius: var(--card-radius);
+  --jt-ds-card-shadow: var(--card-shadow);
+}
