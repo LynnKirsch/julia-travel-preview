@@ -177,3 +177,22 @@ body:is(.julia-home-page, .phu-quoc-page) {
     --jt-desktop-step: clamp(0px, calc((100vw - 1440px) / 480), 1px);
   }
 }
+
+/* Wide-screen rhythm for both Julia Travel pages.
+ * At 1920px the old measured layout is preserved; from there all values
+ * progress continuously to 2560px with one shared page gutter. */
+@media (min-width: 1920px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --jt-wide-page-gutter: clamp(42.24px, calc(42.24px + (100vw - 1920px) * .169), 152px);
+    --v5-gutter: var(--jt-wide-page-gutter);
+    --section-gutter: var(--jt-wide-page-gutter);
+    --jt-wide-intro-boost: clamp(0px, calc((100vw - 1920px) * .028125), 18px);
+    --jt-wide-desc-boost: clamp(0px, calc((100vw - 1920px) * .0046875), 3px);
+    --jt-wide-heading-copy-gap: clamp(27px, calc(27px + (100vw - 1920px) * .0109375), 34px);
+    --jt-blog-gap: clamp(38px, calc(38px + (100vw - 1920px) * .0375), 62px);
+  }
+  body.julia-home-page {
+    --jt-faq-row-gap: clamp(15px, calc(15px + (100vw - 1920px) * .0171875), 26px);
+    --jt-faq-answer-gap: clamp(18px, calc(18px + (100vw - 1920px) * .0125), 26px);
+  }
+}
