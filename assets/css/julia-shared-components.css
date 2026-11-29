@@ -1112,3 +1112,38 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     font-size: clamp(16px, calc(16px + (100vw - 2240px) * .028125), 25px);
   }
 }
+
+
+/* Section heading rhythm at 1280–1440px (not the first-screen H1).
+ * Two stage scaling avoids a jump at 1440/1441 and restores established
+ * desktop type by 1600px. Same roles apply to both approved pages. */
+@media (1280px <= width < 1440px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --section-title: clamp(43px, 3.35vw, 48px);
+  }
+  /* The long About title has to fit its six-column copy area. */
+  body.julia-home-page #about-julia .about h2 {
+    font-size: clamp(37px, 2.91667vw, 42px);
+    text-wrap: balance;
+  }
+  /* The original 15ch constraint made this FAQ heading three lines. */
+  body.julia-home-page .lagoon-faq-layout .lagoon-faq-intro h2 {
+    max-width: none;
+    font-size: clamp(38px, 3vw, 43px);
+    text-wrap: balance;
+  }
+}
+@media (1440px <= width < 1600px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --section-title: calc(48px + (100vw - 1440px) * .0625);
+  }
+  body.julia-home-page #about-julia .about h2 {
+    font-size: calc(42px + (100vw - 1440px) * .075);
+    text-wrap: balance;
+  }
+  body.julia-home-page .lagoon-faq-layout .lagoon-faq-intro h2 {
+    max-width: none;
+    font-size: calc(43px + (100vw - 1440px) * .09375);
+    text-wrap: balance;
+  }
+}
