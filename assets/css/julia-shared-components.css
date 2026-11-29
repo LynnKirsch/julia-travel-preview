@@ -1197,3 +1197,89 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     align-self: start;
   }
 }
+
+
+/* Tablet 761–960: shared 2 + 1 card grids for identical content roles.
+ * Column width and gap match the two 6/12-column day-plan cards. The
+ * third card is exactly one column wide and centered below the pair. */
+@media (min-width: 761px) and (max-width: 960px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --jt-tablet-two-card-gap: var(--v5-gap);
+    --section-title: clamp(39px, 5.2vw, 43px);
+  }
+  body:is(.julia-home-page, .phu-quoc-page) :is(
+    .offers-cards,
+    .destination-cards,
+    .lagoon-materials-grid,
+    .lagoon-blog-grid,
+    .phu-planning-grid
+  ) {
+    --materials-drop: 0px;
+    --planning-drop: 0px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--jt-tablet-two-card-gap);
+    row-gap: var(--jt-tablet-two-card-gap);
+    justify-content: stretch;
+    align-items: stretch;
+    max-width: none;
+    padding-block-end: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) :is(
+    .offers-cards,
+    .destination-cards,
+    .lagoon-materials-grid,
+    .lagoon-blog-grid,
+    .phu-planning-grid
+  ) > :nth-child(-n + 2) {
+    grid-column: auto;
+    top: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) :is(
+    .offers-cards,
+    .destination-cards,
+    .lagoon-materials-grid,
+    .lagoon-blog-grid,
+    .phu-planning-grid
+  ) > :nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    inline-size: calc((100% - var(--jt-tablet-two-card-gap)) / 2);
+    min-inline-size: 0;
+    top: 0;
+  }
+
+  /* Shared full guide on both pages: landscape photo above the copy.
+   * Day plans already use 4:3 media on tablets; match that ratio here. */
+  body.julia-home-page #phu-quoc-guide .jt-guide-card,
+  body.phu-quoc-page #guide .jt-guide-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+    gap: 0;
+    align-items: stretch;
+  }
+  body.julia-home-page #phu-quoc-guide .jt-guide-card > .jt-guide-media,
+  body.phu-quoc-page #guide .jt-guide-card > .jt-guide-media {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    align-self: start;
+  }
+  body.julia-home-page #phu-quoc-guide .jt-guide-card > .jt-guide-copy,
+  body.phu-quoc-page #guide .jt-guide-card > .jt-guide-copy {
+    grid-column: 1;
+    grid-row: 2;
+    padding: clamp(20px, 2.8vw, 30px);
+    gap: clamp(12px, 1.85vw, 19px);
+  }
+  body.julia-home-page #phu-quoc-guide .jt-guide-card .jt-guide-actions,
+  body.phu-quoc-page #guide .jt-guide-card .jt-guide-actions {
+    margin-block-start: clamp(27px, 3.8vw, 40px);
+    padding-block-start: clamp(17px, 2.3vw, 23px);
+  }
+}
