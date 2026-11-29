@@ -1,0 +1,192 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "viewport": {
+      "mobile": "760px",
+      "tablet": "1199px"
+    },
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1490px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        {
+          "slug": "page-bg",
+          "name": "Фон страницы",
+          "color": "#f5efdf"
+        },
+        {
+          "slug": "ink",
+          "name": "Тёмно-зелёный текст",
+          "color": "#153b32"
+        },
+        {
+          "slug": "deep",
+          "name": "Глубокий зелёный",
+          "color": "#103f38"
+        },
+        {
+          "slug": "surface",
+          "name": "Кремовая карточка",
+          "color": "#fff9ec"
+        },
+        {
+          "slug": "yellow",
+          "name": "Жёлтый акцент",
+          "color": "#f3d477"
+        },
+        {
+          "slug": "mint",
+          "name": "Нежный зелёный",
+          "color": "#cee6c3"
+        },
+        {
+          "slug": "fresh-mint",
+          "name": "Яркий мятный",
+          "color": "#9cebaf"
+        },
+        {
+          "slug": "line",
+          "name": "Тонкие линии",
+          "color": "#cdd5b8"
+        },
+        {
+          "slug": "pale-yellow",
+          "name": "Светло-жёлтый",
+          "color": "#faf1d5"
+        },
+        {
+          "slug": "pale-pink",
+          "name": "Светло-розовый",
+          "color": "#f8ebe0"
+        }
+      ]
+    },
+    "typography": {
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "name": "NT Somic — заголовки",
+          "slug": "heading",
+          "fontFamily": "\"NT Somic\", sans-serif"
+        },
+        {
+          "name": "Libre Franklin — основной текст",
+          "slug": "body",
+          "fontFamily": "\"Libre Franklin Local\", sans-serif"
+        }
+      ],
+      "fontSizes": [
+        {
+          "name": "Заголовок секции",
+          "slug": "section-title",
+          "size": "var(--jt-ds-section-title, clamp(46px, 4.2vw, 58px))"
+        },
+        {
+          "name": "Описание секции",
+          "slug": "section-copy",
+          "size": "var(--jt-ds-section-copy, clamp(16px, 1.38vw, 20px))"
+        },
+        {
+          "name": "Заголовок карточки",
+          "slug": "card-title",
+          "size": "var(--jt-ds-card-title, clamp(19px, 1.74vw, 25px))"
+        },
+        {
+          "name": "Описание карточки",
+          "slug": "card-copy",
+          "size": "var(--jt-ds-card-copy, clamp(14px, 1.18vw, 17px))"
+        },
+        {
+          "name": "Кнопки",
+          "slug": "action",
+          "size": "var(--jt-ds-action-text, clamp(18px, 1.25vw, 23px))"
+        }
+      ]
+    },
+    "spacing": {
+      "blockGap": true,
+      "margin": true,
+      "padding": true,
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        {
+          "name": "XS · 8",
+          "slug": "xs",
+          "size": "8px"
+        },
+        {
+          "name": "S · 16",
+          "slug": "sm",
+          "size": "16px"
+        },
+        {
+          "name": "M · 24",
+          "slug": "md",
+          "size": "24px"
+        },
+        {
+          "name": "L · 32",
+          "slug": "lg",
+          "size": "32px"
+        },
+        {
+          "name": "XL · 48",
+          "slug": "xl",
+          "size": "48px"
+        },
+        {
+          "name": "2XL · 64",
+          "slug": "2xl",
+          "size": "64px"
+        },
+        {
+          "name": "3XL · 88",
+          "slug": "3xl",
+          "size": "88px"
+        }
+      ]
+    },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        {
+          "slug": "card",
+          "name": "Тень карточки",
+          "shadow": "0 8px 22px #403b271c"
+        }
+      ]
+    },
+    "border": {
+      "radius": true,
+      "color": true,
+      "width": true
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var:preset|color|page-bg",
+      "text": "var:preset|color|ink"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|heading"
+        }
+      },
+      "button": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|body"
+        }
+      }
+    }
+  }
+}
