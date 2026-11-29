@@ -1141,6 +1141,10 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     font-size: calc(42px + (100vw - 1440px) * .075);
     text-wrap: balance;
   }
+  /* The old forced <br> caused a third line around 1440px. */
+  body.julia-home-page #about-julia .wide-title-break {
+    display: none;
+  }
   body.julia-home-page .lagoon-faq-layout .lagoon-faq-intro h2 {
     max-width: none;
     font-size: calc(43px + (100vw - 1440px) * .09375);
