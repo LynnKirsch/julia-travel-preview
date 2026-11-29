@@ -831,3 +831,205 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
 @media (1920px <= width < 2560px) {
   .concept-lagoon .site-nav :is(a, button) { font-size: clamp(14px, calc(14px + (100vw - 1920px) * 0.00625), 18px); }
 }
+
+
+/* Julia Travel shared mobile header and top slide-down navigation.
+ * The menu layer is a direct child of body, outside the clipped hero. */
+.jt-mobile-menu-toggle,
+.jt-mobile-menu-layer { display: none; }
+@media (max-width: 760px) {
+  html.jt-mobile-menu-open,
+  html.jt-mobile-menu-open body { overflow: hidden; }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(7px, 2.2vw, 12px);
+    min-width: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .site-nav { display: none; }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-inline-end: auto;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .lagoon-logo {
+    width: clamp(118px, 34vw, 160px);
+    max-width: 100%;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .lagoon-contact {
+    flex: 0 0 auto;
+    margin-inline-start: 0;
+    min-height: 40px;
+    padding: 0 clamp(8px, 2.4vw, 12px);
+    font-size: clamp(11px, 2.9vw, 13px);
+    white-space: nowrap;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .jt-mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--lagoon-outline, rgba(255,255,255,.65));
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .jt-mobile-burger-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+  }
+  .jt-mobile-burger-lines > span {
+    display: block;
+    width: 21px;
+    height: 2px;
+    border-radius: 3px;
+    background: currentColor;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .jt-mobile-menu-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .38s ease, visibility 0s linear .42s;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .jt-mobile-menu-layer.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity .38s ease, visibility 0s;
+  }
+  .jt-mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    background: rgba(7, 29, 25, .52);
+    cursor: pointer;
+  }
+  .jt-mobile-menu-panel {
+    position: relative;
+    width: 100%;
+    max-height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) clamp(20px, 6vw, 34px) 36px;
+    border-radius: 0 0 26px 26px;
+    background: #fff9ec;
+    color: var(--fg, #153b32);
+    box-shadow: 0 20px 45px rgba(4,30,22,.22);
+    transform: translateY(-105%);
+    transition: transform .45s cubic-bezier(.22,.61,.36,1);
+  }
+  .jt-mobile-menu-layer.is-open .jt-mobile-menu-panel { transform: translateY(0); }
+  .jt-mobile-menu-top { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+  .jt-mobile-menu-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--fg, #153b32);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+  .jt-mobile-menu-brand svg { width: 25px; height: 25px; }
+  .jt-mobile-menu-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #cfdbcb;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg, #153b32);
+    cursor: pointer;
+  }
+  .jt-mobile-menu-close svg { width: 21px; height: 21px; }
+  .jt-mobile-menu-links {
+    display: grid;
+    margin: 34px 0 24px;
+    border-top: 1px solid #d8decf;
+  }
+  .jt-mobile-menu-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 3px;
+    border-bottom: 1px solid #d8decf;
+    color: var(--fg, #153b32);
+    font-size: clamp(21px, 5.5vw, 27px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .jt-mobile-menu-links a > span { font-size: 23px; font-weight: 400; }
+  .jt-mobile-menu-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--jt-yellow, #f3d477);
+    color: var(--fg, #153b32);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .jt-mobile-menu-socials { margin-top: 32px; padding-top: 24px; border-top: 1px solid #d8decf; }
+  .jt-mobile-menu-socials p { margin: 0 0 14px; color: var(--fg, #153b32); font-size: 15px; font-weight: 700; }
+  .jt-mobile-menu-social-icons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .jt-mobile-menu-social-icons .lagoon-footer-contact-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    color: var(--fg, #153b32);
+    background: #dcebd5;
+    border-radius: 56% 43% 49% 41%;
+  }
+  .jt-mobile-menu-social-icons .lagoon-footer-contact-icon:nth-child(2) {
+    background: #f5e5ab;
+    border-radius: 41% 58% 43% 52%;
+  }
+  .jt-mobile-menu-social-icons .lagoon-footer-contact-icon:nth-child(3) {
+    background: #f2ddca;
+    border-radius: 53% 42% 59% 43%;
+  }
+  .jt-mobile-menu-social-icons svg { width: 23px; height: 23px; }
+  .jt-mobile-social-vk > span { font-size: 13px; font-weight: 800; letter-spacing: -.06em; }
+  .jt-mobile-menu-socials small { display: block; margin-top: 12px; color: #50614c; font-size: 12px; line-height: 1.4; }
+  .jt-mobile-menu-toggle:focus-visible,
+  .jt-mobile-menu-panel :is(a, button):focus-visible {
+    outline: 3px solid var(--jt-yellow, #f3d477);
+    outline-offset: 3px;
+  }
+  .jt-mobile-menu-links a:hover,
+  .jt-mobile-menu-links a:focus-visible { color: var(--fg, #153b32); text-decoration: underline; text-underline-offset: .18em; }
+  .jt-mobile-menu-contact:hover,
+  .jt-mobile-menu-contact:focus-visible { background: #cee6c3; color: var(--fg, #153b32); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jt-mobile-menu-layer,
+  .jt-mobile-menu-panel { transition: none !important; }
+}

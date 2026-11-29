@@ -14,11 +14,40 @@
   <link rel="stylesheet" href="../assets/css/design-tokens.css?v=media-1">
   <link rel="stylesheet" href="../assets/css/minimal-julia.css?v=hero-1">
   <link rel="stylesheet" href="../assets/css/phu-quoc.css?v=grid-2">
-  <link rel="stylesheet" href="../assets/css/julia-shared-components.css?v=tablet-landscape-6">
-  <script src="../assets/js/minimal-julia.js?v=12" defer></script>
+  <link rel="stylesheet" href="../assets/css/julia-shared-components.css?v=mobile-menu-7">
+  <script src="../assets/js/minimal-julia.js?v=mobile-menu-13" defer></script>
 </head>
 <body class="concept-lagoon phu-quoc-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="jt-mobile-menu-layer" id="jt-mobile-menu" aria-hidden="true" inert>
+  <button class="jt-mobile-menu-backdrop" type="button" tabindex="-1" aria-label="Закрыть меню" data-jt-menu-close></button>
+  <div class="jt-mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Меню Julia Travel">
+    <div class="jt-mobile-menu-top">
+      <a class="jt-mobile-menu-brand" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-3-2-6-2-10-1v14c4-1 7-1 10 1m0-14c3-2 6-2 10-1v14c-4-1-7-1-10 1m0-14v14"/></svg>
+        <span>Julia Travel</span>
+      </a>
+      <button class="jt-mobile-menu-close" type="button" aria-label="Закрыть меню" data-jt-menu-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <nav class="jt-mobile-menu-links" aria-label="Мобильная навигация">
+      <a href="index.html#destinations">Направления <span aria-hidden="true">↗</span></a>
+      <a href="index.html#phu-quoc-guide">Путеводители <span aria-hidden="true">↗</span></a>
+      <a href="index.html#about-julia">Обо мне <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="jt-mobile-menu-contact" href="#contact">Связаться со мной <span aria-hidden="true">↗</span></a>
+    <div class="jt-mobile-menu-socials" aria-label="Социальные сети">
+      <p>Социальные сети</p>
+      <div class="jt-mobile-menu-social-icons">
+        <span class="lagoon-footer-contact-icon" role="img" aria-label="Telegram, ссылка пока не указана"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-3 17-6.1-4.3-3 2.7.3-4.2L18 7 7 13.7l-4-1.3L21 3Z"/></svg></span>
+        <span class="lagoon-footer-contact-icon jt-mobile-social-vk" role="img" aria-label="ВКонтакте, ссылка пока не указана"><span aria-hidden="true">VK</span></span>
+        <span class="lagoon-footer-contact-icon jt-mobile-social-wa" role="img" aria-label="WhatsApp, ссылка пока не указана"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.6Z"/><path d="M8.5 8.4c.3-.5.8-.5 1.1 0l1 1.7-.7 1.1c.5 1 1.4 1.9 2.4 2.4l1.1-.7 1.7 1c.5.3.5.8 0 1.1-1.6 1.1-4.5-.4-6-2.3-1.5-1.9-1.8-3.2-.6-4.3Z"/></svg></span>
+      </div>
+      <small>Ссылки на соцсети пока не указаны</small>
+    </div>
+  </div>
+</div>
   <main id="main">
     <div class="phu-hero-shell">
       <img class="phu-hero-photo" src="../assets/images/img-1920x1081-q85 f.webp" width="1920" height="1081" alt="" fetchpriority="high">
@@ -46,6 +75,9 @@
             <a href="index.html#about-julia">Обо мне</a>
           </nav>
           <a class="lagoon-contact phu-cta" href="#contact">Связаться <span class="phu-chevron" aria-hidden="true"></span></a>
+          <button class="jt-mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="jt-mobile-menu">
+      <span class="jt-mobile-burger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
         </div>
       </header>
       <section class="phu-hero" aria-labelledby="phu-title">
