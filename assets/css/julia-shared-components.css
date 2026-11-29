@@ -354,6 +354,20 @@ body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .phu-guide .phu-t
   text-decoration-thickness: from-font;
   text-underline-offset: .2em;
 }
+/* Paid full-guide text links: underline words on hover/focus, never recolor.
+ * These targeted selectors also override the earlier homepage hover color. */
+body.julia-home-page #phu-quoc-guide .guide-purchase .v5-button:not(.primary):is(:hover, :focus-visible),
+body.phu-quoc-page #guide .phu-guide .phu-text-action:is(:hover, :focus-visible) {
+  color: var(--fg);
+  background: transparent;
+}
+body.julia-home-page #phu-quoc-guide .guide-purchase .v5-button:not(.primary):is(:hover, :focus-visible) .jt-action-label,
+body.phu-quoc-page #guide .phu-guide .phu-text-action:is(:hover, :focus-visible) .jt-action-label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .2em;
+}
+
 @media (min-width: 761px) and (max-width: 1199px) {
   /* Tablet: two cards side-by-side, with square photo above the copy. */
   body.julia-home-page #phu-quoc-guide .mini > .mini-card,
