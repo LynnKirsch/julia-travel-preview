@@ -475,7 +475,8 @@ body.phu-quoc-page #guide .phu-guide .phu-text-action:is(:hover, :focus-visible)
 }
 
 @media (min-width: 761px) and (max-width: 1199px) {
-  /* Tablet: two cards side-by-side, with square photo above the copy. */
+  /* Tablet: two plans side by side, media above copy, matching the 4:3
+   * landscape photos in the free-resource cards below. */
   body.julia-home-page #phu-quoc-guide .mini > .mini-card,
   body.phu-quoc-page #routes .phu-route {
     grid-column: span 6;
@@ -491,7 +492,7 @@ body.phu-quoc-page #guide .phu-guide .phu-text-action:is(:hover, :focus-visible)
     grid-row: 1;
     width: 100%;
     height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     align-self: start;
   }
   body.julia-home-page #phu-quoc-guide .mini > .mini-card > div:last-child,
