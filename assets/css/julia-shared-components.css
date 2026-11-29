@@ -1283,3 +1283,161 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     padding-block-start: clamp(17px, 2.3vw, 23px);
   }
 }
+
+
+/* Compact phones and small tablets, 480–640px:
+ * bigger touch targets and card headings on both Julia Travel pages.
+ * This layer is isolated from <=479px phones and >=641px layouts. */
+@media (min-width: 480px) and (max-width: 640px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --jt-compact-action-size: clamp(15px, 2.8vw, 18px);
+    --jt-compact-action-height: clamp(50px, 8.75vw, 56px);
+    --card-title: clamp(21px, 3.5vw, 23px);
+    --grid-action-copy: var(--jt-compact-action-size);
+  }
+  /* All visible CTA families, including product, article, card and form
+   * actions; keep the unframed details links as unframed links. */
+  body:is(.julia-home-page, .phu-quoc-page).concept-lagoon :is(
+    .v5-button,
+    .lagoon-actions a,
+    .lagoon-guide-cta,
+    .lagoon-destination-more,
+    .lagoon-article-read,
+    .lagoon-review-toggle,
+    .lagoon-reviews-leave,
+    .lagoon-footer-form button,
+    .lagoon-material-footer button,
+    .lagoon-contact,
+    .phu-cta
+  ) {
+    min-height: var(--jt-compact-action-height);
+    font-size: var(--jt-compact-action-size);
+    line-height: 1.25;
+    padding-block: 10px;
+    padding-inline: clamp(16px, 3vw, 22px);
+  }
+  /* Header's contact action shares limited space with logo and burger. */
+  body:is(.julia-home-page, .phu-quoc-page) .site-header .lagoon-contact {
+    min-height: 44px;
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) :is(
+    .card h3,
+    .lagoon-destination-copy h3,
+    .lagoon-material-copy h3,
+    .lagoon-article-panel h3,
+    .lagoon-review-card h3,
+    .phu-planning-heading h3,
+    .jt-plan-copy h3
+  ) {
+    font-size: var(--card-title);
+    line-height: 1.18;
+  }
+  /* Preserve touchable but unboxed "Подробнее" links. */
+  body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .jt-guide-details) {
+    font-size: var(--jt-compact-action-size);
+    min-height: 44px;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-material-footer {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-material-footer .lagoon-guide-cta {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+  body.julia-home-page .lagoon-reviews-controls [data-review-step] {
+    inline-size: var(--jt-compact-action-height);
+    block-size: var(--jt-compact-action-height);
+    min-inline-size: var(--jt-compact-action-height);
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  /* The first screen is a stable design height, not the 1440px browser
+   * viewport. Images/videos remain cropped, never stretched. */
+  body.julia-home-page .lagoon-stage {
+    box-sizing: border-box;
+    block-size: 1040px;
+    min-block-size: 1040px;
+    max-block-size: 1040px;
+    background-size: cover;
+    background-position: center;
+  }
+  body.julia-home-page .lagoon-stage :is(.home-hero-poster, .hero__video) {
+    object-fit: cover;
+  }
+  body.julia-home-page .lagoon-stage .hero {
+    min-block-size: 0;
+    padding-block-start: clamp(42px, 8vw, 55px);
+  }
+  body.julia-home-page .lagoon-stage .lagoon-description {
+    inline-size: 100%;
+    max-inline-size: min(100%, 48ch);
+  }
+  body.phu-quoc-page .phu-hero-shell {
+    box-sizing: border-box;
+    block-size: 880px;
+    min-block-size: 880px;
+    max-block-size: 880px;
+  }
+  body.phu-quoc-page .phu-hero-photo {
+    object-fit: cover;
+  }
+  body.phu-quoc-page .phu-hero .phu-intro {
+    max-inline-size: min(100%, 52ch);
+  }
+
+  /* Footer: brand row, then navigation and contacts at the same level;
+   * keep the 3x2 gallery below them and do not change the mobile form. */
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(16px, 3vw, 24px);
+    row-gap: clamp(30px, 5.3vw, 38px);
+    align-items: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-nav {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    align-self: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-contacts {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    align-self: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-gallery {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    width: min(100%, 360px);
+    max-width: 100%;
+    margin: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content :is(.lagoon-footer-nav, .lagoon-footer-contacts) h3 {
+    font-size: clamp(17px, 3.05vw, 19px);
+    line-height: 1.22;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content :is(.lagoon-footer-nav, .lagoon-footer-contacts) ul {
+    font-size: clamp(13px, 2.45vw, 15px);
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-contacts li {
+    min-width: 0;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-contacts li > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
