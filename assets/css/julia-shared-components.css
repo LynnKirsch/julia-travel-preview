@@ -218,16 +218,19 @@ body.phu-quoc-page #guide .phu-guide > .phu-product-media > img {
 }
 body.julia-home-page #phu-quoc-guide .product > div:last-child,
 body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
+  --jt-guide-photo-air: clamp(10px, 1vw, 20px);
   grid-column: 2;
   align-self: stretch;
   min-width: 0;
   padding: var(--purchase-card-padding, var(--phu-inset, 28px));
+  padding-inline-start: calc(var(--purchase-card-padding, var(--phu-inset, 28px)) + var(--jt-guide-photo-air));
 }
 @media (min-width: 901px) and (max-width: 1199px) {
   /* Leave room for the guide's longer copy and several CTA lines. */
   body.julia-home-page #phu-quoc-guide .product > div:last-child,
   body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
     padding: clamp(16px, 1.9vw, 24px);
+    padding-inline-start: calc(clamp(16px, 1.9vw, 24px) + var(--jt-guide-photo-air));
     gap: clamp(8px, .9vw, 14px);
   }
 }
@@ -496,7 +499,7 @@ body.julia-home-page .lagoon-reviews-controls [data-review-step] {
   body.julia-home-page #phu-quoc-guide .product h3,
   body.phu-quoc-page .phu-guide h3
 ) {
-  margin: 0;
+  margin: 0 0 clamp(8px, .65vw, 14px);
   font-size: clamp(32px, 3.1vw, 50px);
   line-height: 1.06;
   letter-spacing: -.04em;
