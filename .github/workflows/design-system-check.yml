@@ -1,0 +1,32 @@
+name: Julia Travel — design system parity
+
+on:
+  pull_request:
+    paths:
+      - 'assets/css/**'
+      - 'minimal-julia/**'
+      - 'design-system/**'
+      - '.github/workflows/design-system-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'assets/css/**'
+      - 'minimal-julia/**'
+      - 'design-system/**'
+      - '.github/workflows/design-system-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify theme.json and source CSS remain synchronized
+        run: node design-system/check-design-system.mjs
