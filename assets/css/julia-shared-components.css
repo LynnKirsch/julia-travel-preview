@@ -177,6 +177,82 @@ body.phu-quoc-page .phu-mini {
   }
 }
 
+
+/* Paid full guide on both pages: one square image fills the entire left side
+ * without a white frame. Keep padding on the copy, not the photo. */
+body.julia-home-page #phu-quoc-guide .product,
+body.phu-quoc-page #guide .phu-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  aspect-ratio: 5 / 2;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+body.julia-home-page #phu-quoc-guide .product > .cover-placeholder,
+body.phu-quoc-page #guide .phu-guide > .phu-product-media {
+  position: relative;
+  grid-column: 1;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+body.julia-home-page #phu-quoc-guide .product > .cover-placeholder > img,
+body.phu-quoc-page #guide .phu-guide > .phu-product-media > img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+body.julia-home-page #phu-quoc-guide .product > div:last-child,
+body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
+  grid-column: 2;
+  align-self: stretch;
+  min-width: 0;
+  padding: var(--purchase-card-padding, var(--phu-inset, 28px));
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  /* Leave room for the guide's longer copy and several CTA lines. */
+  body.julia-home-page #phu-quoc-guide .product > div:last-child,
+  body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
+    padding: clamp(16px, 1.9vw, 24px);
+    gap: clamp(8px, .9vw, 14px);
+  }
+}
+@media (max-width: 900px) {
+  /* With insufficient horizontal room, retain the square image above copy. */
+  body.julia-home-page #phu-quoc-guide .product,
+  body.phu-quoc-page #guide .phu-guide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    aspect-ratio: auto;
+  }
+  body.julia-home-page #phu-quoc-guide .product > .cover-placeholder,
+  body.phu-quoc-page #guide .phu-guide > .phu-product-media {
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  body.julia-home-page #phu-quoc-guide .product > div:last-child,
+  body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
+    grid-column: 1;
+    padding: clamp(20px, 3vw, 32px);
+  }
+}
+
 /* Day plans on both pages: square, edge-to-edge media and an aligned
  * price-first action stack. The 44% media column matches a 25/11 card ratio,
  * giving a true square at desktop widths without stretching the source photo. */
@@ -276,9 +352,33 @@ body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .phu-guide .phu-t
   text-underline-offset: .2em;
 }
 @media (min-width: 761px) and (max-width: 1199px) {
-  /* A single wide card keeps the square photo and both actions legible. */
+  /* Tablet: two cards side-by-side, with square photo above the copy. */
   body.julia-home-page #phu-quoc-guide .mini > .mini-card,
-  body.phu-quoc-page #routes .phu-route { grid-column: 1 / -1; }
+  body.phu-quoc-page #routes .phu-route {
+    grid-column: span 6;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    aspect-ratio: auto;
+    align-items: stretch;
+    gap: 0;
+  }
+  body.julia-home-page #phu-quoc-guide .mini > .mini-card > .mini-photo,
+  body.phu-quoc-page #routes .phu-route > .phu-product-media {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    align-self: start;
+  }
+  body.julia-home-page #phu-quoc-guide .mini > .mini-card > div:last-child,
+  body.phu-quoc-page #routes .phu-route > .phu-route-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    padding: clamp(20px, 2.4vw, 32px);
+    gap: clamp(14px, 1.8vw, 24px);
+  }
 }
 @media (max-width: 760px) {
   body.julia-home-page #phu-quoc-guide .mini > .mini-card,
