@@ -1441,3 +1441,36 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Mobile landscape hero geometry: a fixed stage, independent of the viewport
+ * height. 760px is the mobile-nav cutoff; 761–960px may still be a phone
+ * held horizontally. The photograph/video always CROPS (cover), not stretches.
+ * Landscape-only overrides leave portrait hero layouts untouched. */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 600px) {
+  body.julia-home-page .lagoon-stage {
+    block-size: 960px;
+    min-block-size: 960px;
+    max-block-size: 960px;
+    background-size: cover;
+  }
+  body.julia-home-page .lagoon-stage :is(.home-hero-poster, .hero__video) {
+    object-fit: cover;
+  }
+  body.phu-quoc-page .phu-hero-shell {
+    block-size: 880px;
+    min-block-size: 880px;
+    max-block-size: 880px;
+  }
+  body.phu-quoc-page .phu-hero-photo {
+    object-fit: cover;
+  }
+}
+/* Stacked hero needs slightly more vertical room on narrow landscape phones. */
+@media (orientation: landscape) and (max-width: 760px) and (max-height: 600px) {
+  body.julia-home-page .lagoon-stage {
+    block-size: 1040px;
+    min-block-size: 1040px;
+    max-block-size: 1040px;
+  }
+}
