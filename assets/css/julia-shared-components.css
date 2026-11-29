@@ -241,8 +241,8 @@ body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
   padding-inline-start: calc(var(--jt-guide-copy-padding) + var(--jt-guide-photo-air));
 }
 /* Shared guide copy rhythm for the same product on both pages. */
-body.julia-home-page #phu-quoc-guide .jt-guide-copy,
-body.phu-quoc-page #guide .jt-guide-copy {
+body.julia-home-page #phu-quoc-guide .product > .jt-guide-copy,
+body.phu-quoc-page #guide .phu-guide > .jt-guide-copy {
   display: flex;
   flex-direction: column;
   gap: var(--jt-paid-copy-gap);
