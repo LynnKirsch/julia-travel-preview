@@ -1147,3 +1147,49 @@ body:is(.julia-home-page, .phu-quoc-page) :is(#phu-quoc-guide, #guide, #routes) 
     text-wrap: balance;
   }
 }
+
+
+/* Tablet footer: full-width introduction, then navigation, contacts and
+ * photo gallery aligned along the same second-row top edge on both pages.
+ * Keep phones (<=760px) and 1200px+ desktop layouts untouched. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.4fr);
+    column-gap: clamp(14px, 2.25vw, 32px);
+    row-gap: clamp(32px, 4vw, 48px);
+    align-items: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-brand p {
+    width: 100%;
+    max-width: min(100%, 760px);
+    margin-inline: 0;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-nav {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    align-self: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-contacts {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    align-self: start;
+  }
+  body:is(.julia-home-page, .phu-quoc-page) .lagoon-footer-content > .lagoon-footer-gallery {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: stretch;
+    align-self: start;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+}
