@@ -178,6 +178,21 @@ body.phu-quoc-page .phu-mini {
 }
 
 
+/* Shared spacing roles for the paid products on both pages.
+ * These classes form a reusable template for future WordPress blocks. */
+body:is(.julia-home-page, .phu-quoc-page) {
+  --jt-guide-copy-padding: clamp(20px, 2.1vw, 50px);
+  --jt-plan-copy-padding: clamp(20px, 2.1vw, 50px);
+  --jt-paid-copy-gap: clamp(12px, 1.15vw, 23px);
+}
+@media (max-width: 639px) {
+  body:is(.julia-home-page, .phu-quoc-page) {
+    --jt-guide-copy-padding: var(--jt-mobile-inset);
+    --jt-plan-copy-padding: var(--jt-mobile-inset);
+    --jt-paid-copy-gap: var(--jt-mobile-gap);
+  }
+}
+
 /* Paid full guide on both pages: one square image fills the entire left side
  * without a white frame. Keep padding on the copy, not the photo. */
 body.julia-home-page #phu-quoc-guide .product,
@@ -222,8 +237,15 @@ body.phu-quoc-page #guide .phu-guide > .phu-guide-copy {
   grid-column: 2;
   align-self: stretch;
   min-width: 0;
-  padding: var(--purchase-card-padding, var(--phu-inset, 28px));
-  padding-inline-start: calc(var(--purchase-card-padding, var(--phu-inset, 28px)) + var(--jt-guide-photo-air));
+  padding: var(--jt-guide-copy-padding);
+  padding-inline-start: calc(var(--jt-guide-copy-padding) + var(--jt-guide-photo-air));
+}
+/* Shared guide copy rhythm for the same product on both pages. */
+body.julia-home-page #phu-quoc-guide .product > .jt-guide-copy,
+body.phu-quoc-page #guide .phu-guide > .jt-guide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jt-paid-copy-gap);
 }
 @media (min-width: 901px) and (max-width: 1199px) {
   /* Leave room for the guide's longer copy and several CTA lines. */
@@ -294,6 +316,22 @@ body.phu-quoc-page #routes .phu-route .phu-product-media > img {
   border-radius: 0;
 }
 
+/* Shared copy padding for both day plans, regardless of their page. */
+body.julia-home-page #phu-quoc-guide .jt-plan-copy,
+body.phu-quoc-page #routes .jt-plan-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: var(--jt-plan-copy-padding);
+  gap: var(--jt-paid-copy-gap);
+}
+body.julia-home-page #phu-quoc-guide .jt-plan-card:nth-child(2) .jt-plan-media img,
+body.phu-quoc-page #routes .jt-plan-card:nth-child(2) .jt-plan-media img {
+  object-position: center 62%;
+}
+
 /* Price below the divider; Buy and the unframed Details action below it. */
 body:is(.julia-home-page, .phu-quoc-page) .jt-day-actions {
   display: flex;
@@ -354,10 +392,78 @@ body:is(.julia-home-page, .phu-quoc-page) :is(.jt-day-details, .phu-guide .phu-t
   text-decoration-thickness: from-font;
   text-underline-offset: .2em;
 }
+/* Full guide: identical price row, CTAs and text-link behavior. */
+body.julia-home-page #phu-quoc-guide .jt-guide-actions,
+body.phu-quoc-page #guide .jt-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 1.25vw, 24px);
+}
+body.julia-home-page #phu-quoc-guide .jt-guide-actions > strong,
+body.phu-quoc-page #guide .jt-guide-actions > strong {
+  flex: 0 0 auto;
+  margin-inline-end: auto;
+}
+body.julia-home-page #phu-quoc-guide .jt-guide-actions .jt-guide-buy,
+body.phu-quoc-page #guide .jt-guide-actions .jt-guide-buy {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  cursor: default;
+}
+body.julia-home-page #phu-quoc-guide .jt-guide-actions .jt-guide-details,
+body.phu-quoc-page #guide .jt-guide-actions .jt-guide-details {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55em;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--lagoon-copy-font);
+  font-size: var(--grid-action-copy);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.julia-home-page #phu-quoc-guide .jt-guide-details:is(:hover, :focus-visible),
+body.phu-quoc-page #guide .jt-guide-details:is(:hover, :focus-visible) {
+  color: var(--fg);
+  background: transparent;
+}
+body:is(.julia-home-page, .phu-quoc-page) .jt-guide-details:is(:hover, :focus-visible) .jt-action-label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: .2em;
+}
+body:is(.julia-home-page, .phu-quoc-page) .jt-guide-details:focus-visible {
+  outline: 3px solid var(--lagoon-deep);
+  outline-offset: 4px;
+}
+@media (max-width: 639px) {
+  body.julia-home-page #phu-quoc-guide .jt-guide-actions,
+  body.phu-quoc-page #guide .jt-guide-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--jt-mobile-gap);
+  }
+  body.julia-home-page #phu-quoc-guide .jt-guide-actions .jt-guide-buy,
+  body.phu-quoc-page #guide .jt-guide-actions .jt-guide-buy {
+    width: 100%;
+  }
+}
+
 /* Paid full-guide text links: underline words on hover/focus, never recolor.
  * These targeted selectors also override the earlier homepage hover color. */
-body.julia-home-page #phu-quoc-guide .guide-purchase .v5-button:not(.primary):is(:hover, :focus-visible),
-body.phu-quoc-page #guide .phu-guide .phu-text-action:is(:hover, :focus-visible) {
+body.julia-home-page #phu-quoc-guide .jt-guide-details:is(:hover, :focus-visible),
+body.phu-quoc-page #guide .jt-guide-details:is(:hover, :focus-visible) {
   color: var(--fg);
   background: transparent;
 }
